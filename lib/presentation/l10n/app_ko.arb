@@ -579,5 +579,8 @@
   "text_small": "작게",
   "text_medium": "보통",
   "text_large": "크게",
-  "text_very_large": "매우 크게"
+  "text_very_large": "매우 크게",
+  "rate_annonce": "평점 남기기",
+  "your_rating": "내 평점",
+  "no_rating_yet": "아직 평점이 없습니다"
 }

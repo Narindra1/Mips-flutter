@@ -8,6 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:colorful_iconify_flutter/icons/noto.dart';
 import '../configurations/colors_list.dart';
+import 'package:mips/domain/domain.dart' show AnnonceRating;
+import 'annonce_rating_badge.dart';
 import 'loading_image_cache_widget.dart';
 
 class NormalAdsGlobalWidget extends StatelessWidget {
@@ -32,6 +34,9 @@ class NormalAdsGlobalWidget extends StatelessWidget {
   final String? menuParentName;
   final Function() onClick;
 
+  /// Étoiles de l'annonce (affichées à côté des réactions).
+  final AnnonceRating rating;
+
   const NormalAdsGlobalWidget({
     super.key,
     required this.id,
@@ -53,6 +58,7 @@ class NormalAdsGlobalWidget extends StatelessWidget {
     this.menuParentName,
     this.isMerci = false,
     this.saved = false,
+    this.rating = AnnonceRating.empty,
     required this.onClick,
   });
 
@@ -338,6 +344,8 @@ class NormalAdsGlobalWidget extends StatelessWidget {
                                           const SizedBox(width: mediumPadding),
                                         ],
                                       ),
+                                    AnnonceRatingBadge(rating: rating),
+                                    const SizedBox(width: mediumPadding),
                                     if (lieu != "")
                                       Expanded(
                                         child: Row(

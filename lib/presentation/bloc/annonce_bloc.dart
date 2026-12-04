@@ -3,6 +3,7 @@ import 'package:mips/domain/usecases/annonces/create_annonce_plainte_suggestion_
 import 'package:mips/domain/usecases/annonces/get_annonce_with_partner_sponsor_usecase.dart';
 import 'package:mips/domain/usecases/annonces/get_bonus_from_annonce_usecase.dart';
 import 'package:mips/domain/usecases/annonces/get_recents_annonces_usecase.dart';
+import 'package:mips/presentation/widgets/message_displayer_utils.dart';
 import 'package:bloc/bloc.dart';
 
 import '../../domain/domain.dart';
@@ -23,6 +24,7 @@ class AnnonceBloc extends Bloc<AnnonceEvent, AnnonceState> {
   final DeleteAnnonceUseCase deleteAnnonceUseCase;
   final MakeFavAnnonceUseCase makeFavAnnonceUseCase;
   final ReactToAnnonceUseCase reactToAnnonceUseCase;
+  final RateAnnonceUseCase rateAnnonceUseCase;
   final UpdateAnnonceUseCase updateAnnonceUseCase;
   final GetCommentaireByAnnonceUseCase getAllCommentaireByAnnonceUseCase;
   final CreateCommentaireUseCase createCommentaireUseCase;
@@ -44,6 +46,7 @@ class AnnonceBloc extends Bloc<AnnonceEvent, AnnonceState> {
     required this.createAnnoncePlainteSuggestionUsecase,
     required this.deleteAnnonceUseCase,
     required this.reactToAnnonceUseCase,
+    required this.rateAnnonceUseCase,
     required this.makeFavAnnonceUseCase,
     required this.updateAnnonceUseCase,
     required this.createCommentaireUseCase,
@@ -65,6 +68,7 @@ class AnnonceBloc extends Bloc<AnnonceEvent, AnnonceState> {
     );
     on<MakeFavAnnonceEvent>(_onMakeFavAnnonceEvent);
     on<ReactAnnonceEvent>(_onReactAnnonceEvent);
+    on<RateAnnonceEvent>(_onRateAnnonceEvent);
     on<UpdateAnnonce>(_onUpdateAnnonceEvent);
     on<NewCommentaireAnnonceEvent>(_onNewCommentaireAnnonceEvent);
     on<LoadMoreCommentaireListItem>(_onLoadMoreCommentaireListItem);
@@ -352,6 +356,30 @@ class AnnonceBloc extends Bloc<AnnonceEvent, AnnonceState> {
         );
         emit(state.copyWith(selectedAnnonce: annonce));
       }
+    }
+  }
+
+  /// Envoie la note (1 à 5 étoiles) puis met à jour l'annonce affichée.
+  Future<void> _onRateAnnonceEvent(RateAnnonceEvent event, Emitter emit) async {
+    final Annonce? current = state.selectedAnnonce;
+    if (current == null) return;
+    var result = await rateAnnonceUseCase(event.id, event.note);
+    if (result.isSuccess()) {
+      final AnnonceRating summary = result.getSuccess()!;
+      emit(
+        state.copyWith(
+          selectedAnnonce: current.copyWith(
+            rating: AnnonceRating(
+              average: summary.average,
+              count: summary.count,
+              // Si la réponse ne rappelle pas la note, on garde celle qui vient d'être donnée.
+              myNote: summary.myNote ?? event.note,
+            ),
+          ),
+        ),
+      );
+    } else {
+      MessageDisplayerUtils.showToastMessageV2(MessageType.errorOperation);
     }
   }
 
@@ -721,6 +749,11 @@ class AnnonceBloc extends Bloc<AnnonceEvent, AnnonceState> {
           default:
             annonceNormal.add(annonce);
         }
+      }
+      if (annonceNormal.isEmpty) {
+        // Annonce introuvable (supprimée, lien ancien…).
+        emit(state.copyWith(selectedStatus: SelectedStatus.error));
+        return;
       }
       emit(
         state.copyWith(

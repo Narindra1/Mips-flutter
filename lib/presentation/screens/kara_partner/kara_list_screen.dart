@@ -182,7 +182,7 @@ class KaraListScreen extends StatelessWidget {
                             ? ""
                             : state.karaAnnonces[index].author,
                         onClick: () {
-                          // AppRouter.go(context, RoutesNames.detailGlobal,
+                          // AppRouter.go(context, RoutesNames.detail,
                           //     queryParameters: {
                           //       "id": state.karaAnnonces[index].id.toString(),
                           //       "name": state.karaAnnonces[index].title,

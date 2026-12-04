@@ -11,6 +11,7 @@ export 'contracts/avatar_repository.dart';
 
 // Entities
 export 'entities/annonce.dart';
+export 'entities/annonce_rating.dart';
 export 'entities/annonce_tarif_option.dart';
 export 'entities/commentaire.dart';
 export 'entities/image_entity.dart';
@@ -32,6 +33,7 @@ export 'usecases/annonces/delete_annonce_usecase.dart';
 export 'usecases/annonces/get_all_annonces_by_id_screen_usecase.dart';
 export 'usecases/annonces/get_annonce_usecase.dart';
 export 'usecases/annonces/make_fav_annonce_usecase.dart';
+export 'usecases/annonces/rate_annonce_usecase.dart';
 export 'usecases/annonces/react_to_annonce_usecase.dart';
 export 'usecases/annonces/update_annonce_usecase.dart';
 export 'usecases/annonces/upload_image_annonce_usecase.dart';

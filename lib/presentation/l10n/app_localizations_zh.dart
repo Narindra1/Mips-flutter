@@ -1244,4 +1244,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get text_very_large => '非常大';
+
+  @override
+  String get rate_annonce => '给个评分';
+
+  @override
+  String get your_rating => '我的评分';
+
+  @override
+  String get no_rating_yet => '暂无评分';
 }

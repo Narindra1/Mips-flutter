@@ -102,6 +102,15 @@ class ReactAnnonceEvent extends AnnonceEvent {
   });
 }
 
+class RateAnnonceEvent extends AnnonceEvent {
+  final int id;
+
+  /// Nombre d'étoiles, de 1 à 5.
+  final int note;
+
+  const RateAnnonceEvent({required this.id, required this.note});
+}
+
 class DeleteAnnonceEvent extends AnnonceEvent {
   final String annonceID;
   final AnnonceType annonceType;

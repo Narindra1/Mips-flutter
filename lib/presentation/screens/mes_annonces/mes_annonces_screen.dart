@@ -98,7 +98,7 @@ class MesAnnoncesScreen extends StatelessWidget {
                         onClick: () {
                           AppRouter.go(
                             context,
-                            RoutesNames.detailGlobal,
+                            RoutesNames.detail,
                             queryParameters: {
                               "id": state.mesAnnonces[index].id.toString(),
                               "name": state.mesAnnonces[index].title,

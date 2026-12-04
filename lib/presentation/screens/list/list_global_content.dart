@@ -141,6 +141,7 @@ class ListGlobalContent extends StatelessWidget {
                             mahaNouvelleMenuRef,
                         reactionCount:
                             state.annoncesNormal[index].reactionCount,
+                        rating: state.annoncesNormal[index].rating,
                         menuRacineRef:
                             state.annoncesNormal[index].menuRacineRef,
                         menuRacineName:
@@ -183,7 +184,7 @@ class ListGlobalContent extends StatelessWidget {
                           //     "INITIAL MENU INFO SCREEN REF ${initialMenuInfoScreen.reference}");
                           AppRouter.go(
                             context,
-                            RoutesNames.detailGlobal,
+                            RoutesNames.detail,
                             queryParameters: {
                               "id": state.annoncesNormal[index].id.toString(),
                               "name": state.annoncesNormal[index].title,

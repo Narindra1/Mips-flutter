@@ -579,5 +579,8 @@
   "text_small": "Small",
   "text_medium": "Normal",
   "text_large": "Large",
-  "text_very_large": "Very large"
+  "text_very_large": "Very large",
+  "rate_annonce": "Rate this ad",
+  "your_rating": "Your rating",
+  "no_rating_yet": "No ratings yet"
 }

@@ -586,5 +586,8 @@
   "text_large": "Grande",
   "faka_history": "Historique FAKA",
   "selftransfert_error": "Vous ne pouvez pas transférer vers vous-même",
-  "text_very_large": "Très grande"
+  "text_very_large": "Très grande",
+  "rate_annonce": "Donner une note",
+  "your_rating": "Votre note",
+  "no_rating_yet": "Pas encore de note"
 }

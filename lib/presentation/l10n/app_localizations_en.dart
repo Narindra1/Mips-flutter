@@ -1297,4 +1297,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get text_very_large => 'Very large';
+
+  @override
+  String get rate_annonce => 'Rate this ad';
+
+  @override
+  String get your_rating => 'Your rating';
+
+  @override
+  String get no_rating_yet => 'No ratings yet';
 }

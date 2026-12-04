@@ -371,6 +371,25 @@ class AnnonceRepositoryImpl implements AnnonceRepository {
   }
 
   @override
+  Future<Result<Failure, AnnonceRating>> rateAnnonce(int id, int note) async {
+    try {
+      AnnonceRating result = (await remoteDataSource.rateAnnonce(
+        id,
+        note,
+      )).toEntity();
+      return Success(result);
+    } on AppException catch (e) {
+      AppUtils.showDebugLog(runtimeType, e.toString());
+      if (e is NoConnectionException) {
+        return Error(NoConnectionFailure());
+      }
+      return Error(ServerFailure(message: e.message));
+    } on Exception catch (e) {
+      return Error(ServerFailure(message: e.toString()));
+    }
+  }
+
+  @override
   Future<Result<Failure, Annonce>> getPopUpAnnonce(bool isPair) async {
     try {
       Annonce result = (await remoteDataSource.fetchAnnoncePopup(

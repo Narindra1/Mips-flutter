@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../common/constants/constant.dart';
 import '../../common/utils/app_utils.dart';
+import 'annonce_rating.dart';
 import 'commentaire.dart';
 
 /// Entité représentant une annonce.
@@ -51,6 +52,9 @@ class Annonce extends Equatable {
   final String customHtmlUrl;
   final bool isWebsitePub;
 
+  /// Étoiles (1 à 5) : moyenne, nombre de votes, note de l'utilisateur.
+  final AnnonceRating rating;
+
   const Annonce({
     required this.id,
     required this.slug,
@@ -79,6 +83,7 @@ class Annonce extends Equatable {
     required this.parrain,
     required this.customHtmlUrl,
     required this.menuParentName,
+    this.rating = AnnonceRating.empty,
   });
 
   @override
@@ -105,6 +110,7 @@ class Annonce extends Equatable {
     isLiked,
     menuParentRef,
     slug,
+    rating,
   ];
 
   Annonce copyWith({
@@ -135,6 +141,7 @@ class Annonce extends Equatable {
     String? menuParentName,
     String? dateLimit,
     bool? isWebsitePub,
+    AnnonceRating? rating,
   }) {
     return Annonce(
       id: id ?? this.id,
@@ -164,6 +171,7 @@ class Annonce extends Equatable {
       menuParentName: menuParentName ?? this.menuParentName,
       menuRacineRef: menuRacineRef ?? this.menuRacineRef,
       menuRacineName: menuRacineName ?? this.menuRacineName,
+      rating: rating ?? this.rating,
     );
   }
 

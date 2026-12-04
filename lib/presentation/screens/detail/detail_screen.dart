@@ -12,6 +12,7 @@ import 'package:mips/presentation/widgets/message_displayer_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mips/presentation/widgets/annonce_rating_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:colorful_iconify_flutter/icons/noto.dart';
 import 'package:get_it/get_it.dart';
@@ -73,11 +74,24 @@ class DetailScreen extends StatelessWidget {
           );
         }
 
+        // Ouvert depuis l'Accueil, les Favoris, Mes annonces, un profil ou un
+        // lien (aucun menu courant : annonceListID < 1), les bandeaux
+        // partenaire / sponsor propres à l'annonce sont chargés par
+        // `/annonces/{id}/withPubs` et stockés dans l'état du bloc.
+        // Ouvert depuis un menu, on garde ceux du menu (AppBloc).
+        final bool fromGlobal = context.read<AnnonceBloc>().annonceListID < 1;
+        final appState = context.read<AppBloc>().state;
+        final partner = state.annoncesPartenaire.isNotEmpty
+            ? state.annoncesPartenaire.first
+            : appState.annoncePartenaireMenu;
+        final sponsor = state.annoncesSponsor.isNotEmpty
+            ? state.annoncesSponsor.first
+            : appState.annonceSponsorMenu;
+
         return BaseScreen(
-          useDefaultAnnonceSponsPart:
-              context.read<AnnonceBloc>().annonceListID < 1,
-          annoncePartner: context.read<AppBloc>().state.annoncePartenaireMenu,
-          annonceSponsor: context.read<AppBloc>().state.annonceSponsorMenu,
+          useDefaultAnnonceSponsPart: fromGlobal,
+          annoncePartner: partner,
+          annonceSponsor: sponsor,
           content: _builContentList(context, state),
           title: Text(
             state.selectedAnnonce != null
@@ -325,6 +339,10 @@ class DetailScreen extends StatelessWidget {
                                     ),
                                   ),
                                 ],
+                              ),
+                              const SizedBox(height: smallPadding),
+                              AnnonceRatingWidget(
+                                annonce: state.selectedAnnonce!,
                               ),
                               const SizedBox(height: mediumPadding),
                               // if (state.selectedAnnonce!.descriptionCourte

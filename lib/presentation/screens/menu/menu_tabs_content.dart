@@ -12,6 +12,7 @@ import 'package:mips/presentation/configurations/extension_for_localization.dart
 import 'package:mips/presentation/presentation.dart';
 import 'package:mips/presentation/routes/route.dart';
 import 'package:mips/presentation/routes/router.dart';
+import 'package:mips/presentation/widgets/annonce_rating_badge.dart';
 import 'package:mips/presentation/widgets/empty_list_widget.dart';
 import 'package:mips/presentation/widgets/error_page_widget.dart';
 import 'package:mips/presentation/widgets/message_displayer_utils.dart';
@@ -501,11 +502,22 @@ class _VipCard extends StatelessWidget {
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-                child: Text(
-                  annonce.emplacement,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        annonce.emplacement,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    AnnonceRatingBadge(rating: annonce.rating),
+                  ],
                 ),
               ),
             ],
@@ -961,6 +973,8 @@ class _AdRow extends StatelessWidget {
                             ),
                             const SizedBox(width: 12),
                           ],
+                          AnnonceRatingBadge(rating: annonce.rating),
+                          const SizedBox(width: 12),
                           if (annonce.emplacement.isNotEmpty)
                             Expanded(
                               child: Row(

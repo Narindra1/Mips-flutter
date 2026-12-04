@@ -1268,4 +1268,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get text_very_large => '매우 크게';
+
+  @override
+  String get rate_annonce => '평점 남기기';
+
+  @override
+  String get your_rating => '내 평점';
+
+  @override
+  String get no_rating_yet => '아직 평점이 없습니다';
 }

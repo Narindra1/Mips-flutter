@@ -2407,6 +2407,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Très grande'**
   String get text_very_large;
+
+  /// No description provided for @rate_annonce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner une note'**
+  String get rate_annonce;
+
+  /// No description provided for @your_rating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre note'**
+  String get your_rating;
+
+  /// No description provided for @no_rating_yet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de note'**
+  String get no_rating_yet;
 }
 
 class _AppLocalizationsDelegate

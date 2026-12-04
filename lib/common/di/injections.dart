@@ -241,6 +241,9 @@ Future<void> init() async {
   getIt.registerLazySingleton<CheckPasswordUseCase>(
     () => CheckPasswordUseCase(userRepository: getIt()),
   );
+  getIt.registerLazySingleton<RateAnnonceUseCase>(
+    () => RateAnnonceUseCase(annonceRepository: getIt()),
+  );
   getIt.registerLazySingleton<ReactToAnnonceUseCase>(
     () => ReactToAnnonceUseCase(annonceRepository: getIt()),
   );
@@ -399,6 +402,7 @@ Future<void> init() async {
       getAnnonceWithPartnerSponsorUsecase: getIt(),
       getRecentsAnnoncesUsecase: getIt(),
       reactToAnnonceUseCase: getIt(),
+      rateAnnonceUseCase: getIt(),
       createAnnonceUseCase: getIt(),
       createAnnoncePlainteSuggestionUsecase: getIt(),
       deleteAnnonceUseCase: getIt(),

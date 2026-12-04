@@ -6,6 +6,7 @@ import '../../common/constants/constant.dart';
 import '../../common/utils/app_utils.dart';
 import '../../common/services/environment_wrapper.dart';
 import '../../domain/domain.dart';
+import 'annonce_rating_model.dart';
 import 'commentaire_model.dart';
 
 /// Annonce modele responsable dans le deserialization depuis json
@@ -40,6 +41,9 @@ class AnnonceModel extends Equatable {
   final String menuRacineRef;
   final String menuRacineName;
 
+  /// Étoiles de l'annonce (moyenne, votes, note de l'utilisateur).
+  final AnnonceRatingModel rating;
+
   const AnnonceModel({
     required this.id,
     required this.slug,
@@ -68,6 +72,7 @@ class AnnonceModel extends Equatable {
     required this.canGetKaraBonus,
     required this.hasGetKaraBonus,
     required this.isFavs,
+    this.rating = AnnonceRatingModel.empty,
   });
 
   factory AnnonceModel.fromJson(
@@ -184,6 +189,7 @@ class AnnonceModel extends Equatable {
           ? 0
           : (json["auteur_basic"])["id"] ?? 0,
       dateDeCreation: json['created_at'] ?? "",
+      rating: AnnonceRatingModel.fromJson(json['rating']),
     );
   }
 
@@ -216,6 +222,7 @@ class AnnonceModel extends Equatable {
       canGetKaraBonus: canGetKaraBonus,
       hasGetKaraBonus: hasGetKaraBonus,
       isFavs: isFavs,
+      rating: rating.toEntity(),
     );
   }
 
@@ -250,6 +257,11 @@ class AnnonceModel extends Equatable {
       commentaires: annonce.commentaires
           .map((e) => CommentaireModel.fromEntity(e))
           .toList(),
+      rating: AnnonceRatingModel(
+        average: annonce.rating.average,
+        count: annonce.rating.count,
+        myNote: annonce.rating.myNote,
+      ),
     );
   }
 
@@ -323,6 +335,7 @@ class AnnonceModel extends Equatable {
       commentaires: commentaires ?? this.commentaires,
       isLiked: isLiked ?? this.isLiked,
       reactionCount: reactionCount ?? this.reactionCount,
+      rating: rating,
     );
   }
 

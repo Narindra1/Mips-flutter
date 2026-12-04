@@ -4,6 +4,7 @@ export 'datasources/remote_datasource.dart';
 
 // models
 export 'models/annonce_model.dart';
+export 'models/annonce_rating_model.dart';
 export 'models/maha_partenaire_elt_model.dart';
 export 'models/commentaire_model.dart';
 export 'models/menu_model.dart';

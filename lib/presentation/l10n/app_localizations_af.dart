@@ -1313,4 +1313,13 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get text_very_large => 'Lehibe be';
+
+  @override
+  String get rate_annonce => 'Omeo naoty';
+
+  @override
+  String get your_rating => 'Ny naotinao';
+
+  @override
+  String get no_rating_yet => 'Mbola tsy misy naoty';
 }

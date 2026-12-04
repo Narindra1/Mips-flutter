@@ -841,7 +841,7 @@ class ProfilScreen extends StatelessWidget {
                                               //     "ANNONCE TITLE : ${mesAnnonces[index].title}");
                                               AppRouter.go(
                                                 context,
-                                                RoutesNames.detailGlobal,
+                                                RoutesNames.detail,
                                                 queryParameters: {
                                                   "id": mesAnnonces[index].id
                                                       .toString(),

@@ -585,5 +585,8 @@
   "text_small": "小",
   "text_medium": "正常",
   "text_large": "大",
-  "text_very_large": "非常大"
+  "text_very_large": "非常大",
+  "rate_annonce": "给个评分",
+  "your_rating": "我的评分",
+  "no_rating_yet": "暂无评分"
 }

@@ -1317,4 +1317,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get text_very_large => 'Très grande';
+
+  @override
+  String get rate_annonce => 'Donner une note';
+
+  @override
+  String get your_rating => 'Votre note';
+
+  @override
+  String get no_rating_yet => 'Pas encore de note';
 }

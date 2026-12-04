@@ -577,5 +577,8 @@
   "text_large": "Lehibe",
   "faka_history": "Tantaran'ny FAKA",
   "selftransfert_error": "Tsy afaka mandefa any amin'ny tenanao ianao",
-  "text_very_large": "Lehibe be"
+  "text_very_large": "Lehibe be",
+  "rate_annonce": "Omeo naoty",
+  "your_rating": "Ny naotinao",
+  "no_rating_yet": "Mbola tsy misy naoty"
 }

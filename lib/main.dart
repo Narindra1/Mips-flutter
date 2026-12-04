@@ -102,7 +102,7 @@ class _MyAppState extends State<MyApp> {
           //    (ajoute au stack au lieu de remplacer)
           await Future.delayed(const Duration(milliseconds: 50), () {
             AppRoute.router.pushNamed(
-              RoutesNames.detailGlobal,
+              RoutesNames.detail,
               queryParameters: {
                 "id": uri.pathSegments.last,
                 // "name": state.mesAnnonces[index].title,

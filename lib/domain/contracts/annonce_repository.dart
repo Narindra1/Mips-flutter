@@ -88,6 +88,9 @@ abstract class AnnonceRepository {
 
   Future<Result<Failure, Annonce>> reactAnnonce(int id, bool isLike);
 
+  /// Note une annonce de 1 à 5 étoiles et renvoie le résumé mis à jour.
+  Future<Result<Failure, AnnonceRating>> rateAnnonce(int id, int note);
+
   Future<Result<Failure, SuccessResult>> deleteAnnonce(String id);
 
   Future<Result<Failure, Annonce>> getPopUpAnnonce(bool isPair);

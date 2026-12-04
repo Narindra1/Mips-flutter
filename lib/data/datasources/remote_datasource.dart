@@ -1340,6 +1340,28 @@ class RemoteDataSource {
     });
   }
 
+  /// Note une annonce de 1 à 5 étoiles.
+  /// `POST /annonces/{id}/rating` avec `{note: 1..5}` (connexion requise).
+  /// La note est créée ou remplace la précédente de l'utilisateur.
+  /// [id] : id de l'annonce, [note] : nombre d'étoiles (1 à 5)
+  /// return [AnnonceRatingModel] : résumé des étoiles mis à jour
+  Future<AnnonceRatingModel> rateAnnonce(int id, int note) async {
+    return requestHandler(() async {
+      Response response = await dio.post(
+        '/annonces/$id/rating',
+        data: {"note": note},
+      );
+      dynamic raw = response.data;
+      if (raw is String) {
+        raw = jsonDecode(raw);
+      }
+      // Le résumé peut être enveloppé dans `data`, puis dans `rating`.
+      if (raw is Map && raw["data"] != null) raw = raw["data"];
+      if (raw is Map && raw["rating"] != null) raw = raw["rating"];
+      return AnnonceRatingModel.fromJson(raw);
+    });
+  }
+
   /// Pour l'instant, met à jour l'état de like/dislike d'un commentaire.
   /// [commentaireModel] : instance du commentaire
   /// return [CommentaireModel]

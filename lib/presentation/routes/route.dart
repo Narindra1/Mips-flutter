@@ -9,7 +9,6 @@ import 'package:mips/presentation/screens/avatar_faka/bloc/avatar_bloc.dart';
 import 'package:mips/presentation/screens/choose_lang/choose_lang_screen.dart';
 import 'package:mips/presentation/screens/avis/avis_detail_screen.dart';
 import 'package:mips/presentation/screens/delete_account/delete_account_screen.dart';
-import 'package:mips/presentation/screens/detail/detail_global_screen.dart';
 import 'package:mips/presentation/screens/exchange_rate/exchange_rate_screen.dart';
 import 'package:mips/presentation/screens/followers/followers_screen.dart';
 import 'package:mips/presentation/screens/kara_partner/bloc/kara_partner_bloc.dart';
@@ -75,7 +74,6 @@ abstract class RoutesNames {
   static String myMenuDetail = "/menu/mymenu/detail";
   static String detail = "/detail";
   static String profilDetail = "/profilDetail";
-  static String detailGlobal = "/detailGlobal";
   static String login = "/login";
   static String deleteAccount = "/deleteAccount";
   static String message = "/message";
@@ -541,27 +539,6 @@ abstract class AppRoute {
                 );
               } else {
                 return DetailScreen(
-                  idRoute: state.uri.queryParameters['id'] ?? "0",
-                  title: state.uri.queryParameters['name'] ?? "",
-                );
-              }
-            },
-          ),
-          GoRoute(
-            name: RoutesNames.detailGlobal,
-            path: RoutesNames.detailGlobal,
-            builder: (BuildContext context, GoRouterState state) {
-              print("EXTRA GLOBAL : ${state.extra}");
-              if (state.extra != null) {
-                return BlocProvider.value(
-                  value: (state.extra! as AnnonceBloc),
-                  child: DetailGlobalScreen(
-                    idRoute: state.uri.queryParameters['id'] ?? "0",
-                    title: state.uri.queryParameters['name'] ?? "",
-                  ),
-                );
-              } else {
-                return DetailGlobalScreen(
                   idRoute: state.uri.queryParameters['id'] ?? "0",
                   title: state.uri.queryParameters['name'] ?? "",
                 );

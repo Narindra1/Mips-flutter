@@ -221,7 +221,7 @@ class _ViewSavedAnnonceMenuScreenState extends State<ViewSavedAnnonceMenuScreen>
                         onClick: () {
                           AppRouter.go(
                             context,
-                            RoutesNames.detailGlobal,
+                            RoutesNames.detail,
                             queryParameters: {
                               "id": state.annoncesFavoris[index].id.toString(),
                               "name": state.annoncesFavoris[index].title,
@@ -498,7 +498,7 @@ class _ViewSavedAnnonceMenuScreenState extends State<ViewSavedAnnonceMenuScreen>
                       //     "INITIAL MENU INFO SCREEN REF ${initialMenuInfoScreen.reference}");
                       AppRouter.go(
                         context,
-                        RoutesNames.detailGlobal,
+                        RoutesNames.detail,
                         queryParameters: {
                           "id": state.annoncesOfFollowedUsers[index].id
                               .toString(),
