@@ -132,9 +132,7 @@ class DemandePlaintesScreen extends StatelessWidget {
             if (state.status == Status.errorLoading) {
               return RefreshIndicator(
                 onRefresh: () async {
-                  context.read<DemandePubBloc>().add(
-                    InitBloc(idMenu: idMenu, modeVIPOnly: false),
-                  );
+                  context.read<DemandePubBloc>().add(InitBloc(idMenu: idMenu));
                 },
                 child: const CustomScrollView(
                   physics: AlwaysScrollableScrollPhysics(),

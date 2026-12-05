@@ -7,7 +7,7 @@ enum Status {
   none,
   loading,
   errorLoading,
-  loaded
+  loaded,
 }
 
 class DemandePubState {
@@ -22,25 +22,27 @@ class DemandePubState {
 
   factory DemandePubState.initial() {
     return const DemandePubState(
-        status: Status.none,
-        idMenu: "0",
-        imagesAnnonceUpload: [],
-        indexAnnonceTarifOptionSelected: 0,
-        indexTarifSelected: 0,
-        categoriesMenuParent: [],
-        errorMessage: "",
-        annonceTarif: []);
+      status: Status.none,
+      idMenu: "0",
+      imagesAnnonceUpload: [],
+      indexAnnonceTarifOptionSelected: 0,
+      indexTarifSelected: 0,
+      categoriesMenuParent: [],
+      errorMessage: "",
+      annonceTarif: [],
+    );
   }
 
-  const DemandePubState(
-      {required this.imagesAnnonceUpload,
-      required this.status,
-      required this.idMenu,
-      required this.categoriesMenuParent,
-      required this.errorMessage,
-      required this.indexAnnonceTarifOptionSelected,
-      required this.indexTarifSelected,
-      required this.annonceTarif});
+  const DemandePubState({
+    required this.imagesAnnonceUpload,
+    required this.status,
+    required this.idMenu,
+    required this.categoriesMenuParent,
+    required this.errorMessage,
+    required this.indexAnnonceTarifOptionSelected,
+    required this.indexTarifSelected,
+    required this.annonceTarif,
+  });
 
   DemandePubState copyWith({
     List<ImageUpload>? imagesAnnonceUpload,
@@ -54,7 +56,8 @@ class DemandePubState {
     String? errorMessage,
   }) {
     return DemandePubState(
-      indexAnnonceTarifOptionSelected: indexAnnonceTarifOptionSelected ??
+      indexAnnonceTarifOptionSelected:
+          indexAnnonceTarifOptionSelected ??
           this.indexAnnonceTarifOptionSelected,
       indexTarifSelected: indexTarifSelected ?? this.indexTarifSelected,
       imagesAnnonceUpload: imagesAnnonceUpload ?? this.imagesAnnonceUpload,

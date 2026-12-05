@@ -579,9 +579,6 @@ abstract class AppRoute {
                         state.uri.queryParameters['menuParentRef'] ?? "",
                     title: state.uri.queryParameters['title'] ?? "",
                     idAnnonce: state.uri.queryParameters['idAnnonce'] ?? "0",
-                    isTarifVIPOnlyMode: bool.parse(
-                      state.uri.queryParameters['modeVIPOnly'] ?? "false",
-                    ),
                     isFreeAnnonceMode: bool.parse(
                       state.uri.queryParameters['isFreeMode'] ?? "false",
                     ),
@@ -598,9 +595,6 @@ abstract class AppRoute {
                       state.uri.queryParameters['menuParentRef'] ?? "",
                   title: state.uri.queryParameters['title'] ?? "",
                   idAnnonce: state.uri.queryParameters['idAnnonce'] ?? "0",
-                  isTarifVIPOnlyMode: bool.parse(
-                    state.uri.queryParameters['modeVIPOnly'] ?? "false",
-                  ),
                   isFreeAnnonceMode: bool.parse(
                     state.uri.queryParameters['isFreeMode'] ?? "false",
                   ),

@@ -347,21 +347,15 @@ class DemandePubBloc extends Bloc<DemandePubEvent, DemandePubState> {
                 }
               }
             } else {
-              if (resultInfotarif.getSuccess()![i].annonceType !=
-                      AnnonceType.partenaire &&
-                  resultInfotarif.getSuccess()![i].annonceType !=
-                      AnnonceType.sponsor) {
-                if (event.modeVIPOnly) {
-                  if (resultInfotarif.getSuccess()![i].annonceType ==
-                      AnnonceType.vip) {
-                    tarifsOption.add(resultInfotarif.getSuccess()![i]);
-                  }
-                } else {
-                  if (resultInfotarif.getSuccess()![i].annonceType !=
-                      AnnonceType.vip) {
-                    tarifsOption.add(resultInfotarif.getSuccess()![i]);
-                  }
-                }
+              // Seuls GENERAL, PREMIUM et VIP peuvent être créés par un
+              // utilisateur : PARTENAIRE et SPONSOR sont écartés.
+              final AnnonceType tarifType = resultInfotarif
+                  .getSuccess()![i]
+                  .annonceType;
+              if (tarifType == AnnonceType.general ||
+                  tarifType == AnnonceType.premium ||
+                  tarifType == AnnonceType.vip) {
+                tarifsOption.add(resultInfotarif.getSuccess()![i]);
               }
             }
           }

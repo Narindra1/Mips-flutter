@@ -799,7 +799,6 @@ class _VipSection extends StatelessWidget {
         RoutesNames.demandePub,
         queryParameters: {
           "menuParentRef": item.reference,
-          "modeVIPOnly": "true",
           "idMenu": item.id.toString(),
           "title": item.name,
           "idAnnonce": "0",

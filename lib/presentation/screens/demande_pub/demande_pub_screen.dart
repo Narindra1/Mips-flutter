@@ -27,7 +27,6 @@ class DemandePubScreen extends StatefulWidget {
   final bool isExtendValidityMode;
 
   /// Si on prolonge l'annonce
-  final bool isTarifVIPOnlyMode;
 
   DemandePubScreen({
     super.key,
@@ -37,7 +36,6 @@ class DemandePubScreen extends StatefulWidget {
     required this.idAnnonce,
     required this.isFreeAnnonceMode,
     required this.isExtendValidityMode,
-    required this.isTarifVIPOnlyMode,
   }) {
     maskPersonalInfoMode = menuParentRef == blablaZoneMenuRef;
   }
@@ -49,7 +47,6 @@ class DemandePubScreen extends StatefulWidget {
 class _DemandePubScreenState extends State<DemandePubScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  /// Si l'annonce est VIP seulement, donc On montre que les tarifs VIP
   final titleController = TextEditingController();
 
   final descriptionCourteController = TextEditingController();
@@ -61,6 +58,15 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
   final contactController = TextEditingController();
 
   final recommandController = TextEditingController();
+
+  /// Vrai si le tarif choisi est de type VIP (alors le champ « Recommandé par »
+  /// est affiché et envoyé).
+  bool _isVipSelected(DemandePubState state) {
+    final int index = state.indexTarifSelected;
+    return index >= 0 &&
+        index < state.annonceTarif.length &&
+        state.annonceTarif[index].annonceType == AnnonceType.vip;
+  }
 
   @override
   void initState() {
@@ -101,13 +107,9 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
         icon: const Icon(Icons.chevron_left_outlined, color: Colors.black),
       ),
       content: BlocProvider(
-        create: (context) => GetIt.instance<DemandePubBloc>()
-          ..add(
-            InitBloc(
-              idMenu: widget.idMenu,
-              modeVIPOnly: widget.isTarifVIPOnlyMode,
-            ),
-          ),
+        create: (context) =>
+            GetIt.instance<DemandePubBloc>()
+              ..add(InitBloc(idMenu: widget.idMenu)),
         child: BlocBuilder<DemandePubBloc, DemandePubState>(
           buildWhen: (previous, current) {
             if (current.status == Status.errorSubmiting &&
@@ -181,10 +183,7 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
               return RefreshIndicator(
                 onRefresh: () async {
                   context.read<DemandePubBloc>().add(
-                    InitBloc(
-                      modeVIPOnly: widget.isTarifVIPOnlyMode,
-                      idMenu: widget.idMenu,
-                    ),
+                    InitBloc(idMenu: widget.idMenu),
                   );
                 },
                 child: const CustomScrollView(
@@ -325,9 +324,10 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
                                 context: context,
                                 state: state,
                               ),
-                              if (widget.isTarifVIPOnlyMode)
+                              // « Recommandé par » : seulement pour une annonce VIP.
+                              if (_isVipSelected(state))
                                 const SizedBox(height: largePadding),
-                              if (widget.isTarifVIPOnlyMode)
+                              if (_isVipSelected(state))
                                 DemandePubTextFieldWidget(
                                   controller: recommandController,
                                   label: context.appLoc.recommander_by,
@@ -405,8 +405,12 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
                                                                 contactController
                                                                     .text,
                                                             parrain:
-                                                                recommandController
-                                                                    .text,
+                                                                _isVipSelected(
+                                                                  state,
+                                                                )
+                                                                ? recommandController
+                                                                      .text
+                                                                : "",
                                                           ),
                                                         );
                                                       }
@@ -677,7 +681,6 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
         create: (context) => GetIt.instance<DemandePubBloc>()
           ..add(
             InitBloc(
-              modeVIPOnly: widget.isTarifVIPOnlyMode,
               idMenu: annonce.menuParentID.toString(),
               annonceBLoc: context.read<AnnonceBloc>(),
             ),
@@ -706,7 +709,6 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
                 onRefresh: () async {
                   context.read<DemandePubBloc>().add(
                     InitBloc(
-                      modeVIPOnly: widget.isTarifVIPOnlyMode,
                       idMenu: widget.idMenu,
                       annonceBLoc: context.read<AnnonceBloc>(),
                     ),
@@ -987,7 +989,6 @@ class _DemandePubScreenState extends State<DemandePubScreen> {
                 onRefresh: () async {
                   context.read<DemandePubBloc>().add(
                     InitBloc(
-                      modeVIPOnly: widget.isTarifVIPOnlyMode,
                       idMenu: widget.idMenu,
                       annonceBLoc: context.read<AnnonceBloc>(),
                     ),

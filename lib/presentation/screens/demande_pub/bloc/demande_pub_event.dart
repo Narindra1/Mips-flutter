@@ -6,22 +6,19 @@ sealed class DemandePubEvent {}
 class AddImageEvent extends DemandePubEvent {
   final String path;
 
-  AddImageEvent({
-    this.path = "",
-  });
+  AddImageEvent({this.path = ""});
 }
 
 class InitBloc extends DemandePubEvent {
   final String idMenu;
   final AnnonceBloc? annonceBLoc;
-  final bool modeVIPOnly;
   final bool modeExtendValidity;
 
-  InitBloc(
-      {required this.idMenu,
-      this.annonceBLoc,
-      this.modeVIPOnly = false,
-      this.modeExtendValidity = false});
+  InitBloc({
+    required this.idMenu,
+    this.annonceBLoc,
+    this.modeExtendValidity = false,
+  });
 }
 
 class InitComplainBloc extends DemandePubEvent {
@@ -34,10 +31,7 @@ class ReorderImageEvent extends DemandePubEvent {
   final int oldIndex;
   final int newIndex;
 
-  ReorderImageEvent(
-    this.oldIndex,
-    this.newIndex,
-  );
+  ReorderImageEvent(this.oldIndex, this.newIndex);
 }
 
 class InitBlocPartenaireSponsor extends DemandePubEvent {
@@ -106,23 +100,17 @@ class ExtendValidityEvent extends DemandePubEvent {}
 class AnnonceTypeChangeEvent extends DemandePubEvent {
   final AnnonceType annonceType;
 
-  AnnonceTypeChangeEvent({
-    required this.annonceType,
-  });
+  AnnonceTypeChangeEvent({required this.annonceType});
 }
 
 class AnnonceTarifSelectEvent extends DemandePubEvent {
   final int index;
 
-  AnnonceTarifSelectEvent({
-    required this.index,
-  });
+  AnnonceTarifSelectEvent({required this.index});
 }
 
 class AnnonceTarifOptionSelectEvent extends DemandePubEvent {
   final int index;
 
-  AnnonceTarifOptionSelectEvent({
-    required this.index,
-  });
+  AnnonceTarifOptionSelectEvent({required this.index});
 }

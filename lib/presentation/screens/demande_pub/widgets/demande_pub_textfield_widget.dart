@@ -13,15 +13,16 @@ class DemandePubTextFieldWidget extends StatelessWidget {
   final int maxLines;
   final bool isReadOnly;
 
-  const DemandePubTextFieldWidget(
-      {super.key,
-      required this.controller,
-      required this.label,
-      required this.hintText,
-      this.validator,
-      this.keyboardType = TextInputType.text,
-      this.maxLines = 1,
-      this.isReadOnly = false});
+  const DemandePubTextFieldWidget({
+    super.key,
+    required this.controller,
+    required this.label,
+    required this.hintText,
+    this.validator,
+    this.keyboardType = TextInputType.text,
+    this.maxLines = 1,
+    this.isReadOnly = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +31,7 @@ class DemandePubTextFieldWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(label, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(
-          height: smallPadding,
-        ),
+        const SizedBox(height: smallPadding),
         TextFormField(
           readOnly: isReadOnly,
           autovalidateMode: AutovalidateMode.onUnfocus,
@@ -63,8 +62,9 @@ class DemandePubTextFieldWidget extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.0),
             ),
           ),
-          textInputAction:
-              maxLines > 1 ? TextInputAction.newline : TextInputAction.done,
+          textInputAction: maxLines > 1
+              ? TextInputAction.newline
+              : TextInputAction.done,
           keyboardType: maxLines > 1 ? TextInputType.multiline : keyboardType,
           maxLines: maxLines,
           validator: validator,

@@ -169,7 +169,6 @@ class ListScreen extends StatelessWidget {
                                           .state
                                           .selectedMenuCategoriesNavigation
                                           .reference,
-                                      "modeVIPOnly": "true",
                                       "idMenu": context
                                           .read<AppBloc>()
                                           .state
@@ -494,7 +493,6 @@ class ListScreen extends StatelessWidget {
                                             .state
                                             .selectedMenuCategoriesNavigation
                                             .reference,
-                                        "modeVIPOnly": "true",
                                         "idMenu": context
                                             .read<AppBloc>()
                                             .state
