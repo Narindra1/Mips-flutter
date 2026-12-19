@@ -535,6 +535,26 @@ class _MenuScreenState extends State<MenuScreen> {
         menuCombined.add(rigthMenuItems[i]);
       }
     }
+    // Exactement 2 menus : ils se partagent toute la largeur de l'écran.
+    if (menuItems.length == 2) {
+      return Container(
+        width: double.infinity,
+        color: Colors.white,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: Row(
+          children: List.generate(menuItems.length, (index) {
+            return Expanded(
+              child: BaseContentItem(
+                menuItem: menuCombined[index],
+                isSelected: _selectedIndex == index,
+              ),
+            );
+          }),
+        ),
+      );
+    }
+
+    // Sinon : défilement horizontal comme avant.
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Container(

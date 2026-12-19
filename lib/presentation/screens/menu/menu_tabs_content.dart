@@ -119,6 +119,9 @@ class _TabBar extends StatelessWidget {
     required this.onSelected,
   });
 
+  /// Largeur maximale d'un onglet : au-delà, le texte passe sur 2 lignes.
+  static const double _maxTabWidth = 140;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -126,35 +129,52 @@ class _TabBar extends StatelessWidget {
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: smallPadding),
-        child: Row(
-          children: List.generate(items.length, (index) {
-            final bool isSelected = index == selected;
-            return InkWell(
-              onTap: () => onSelected(index),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: largePadding,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(
-                      color: isSelected ? tertiaryColor : Colors.transparent,
-                      width: 2.5,
+        // IntrinsicHeight + stretch : tous les onglets ont la même hauteur,
+        // donc le soulignement reste aligné même si un titre fait 2 lignes.
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: List.generate(items.length, (index) {
+              final bool isSelected = index == selected;
+              return InkWell(
+                onTap: () => onSelected(index),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _maxTabWidth),
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: largePadding,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: isSelected
+                              ? tertiaryColor
+                              : Colors.transparent,
+                          width: 2.5,
+                        ),
+                      ),
+                    ),
+                    child: Text(
+                      items[index].name.trim(),
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.2,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: isSelected ? tertiaryColor : Colors.black87,
+                      ),
                     ),
                   ),
                 ),
-                child: Text(
-                  items[index].name.trim(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: isSelected ? tertiaryColor : Colors.black87,
-                  ),
-                ),
-              ),
-            );
-          }),
+              );
+            }),
+          ),
         ),
       ),
     );
