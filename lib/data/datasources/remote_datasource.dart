@@ -528,8 +528,37 @@ class RemoteDataSource {
   /// return [MenuModel]
   Future<MenuModel> fetchMenu(String idScreen) async {
     return requestHandler(() async {
-      Response response = await dio.get('/menus/$idScreen/content');
-      Map<String, dynamic> jsonResult = _json(response.data);
+      // Autres menus : endpoint d'origine, inchangé.
+      if (idScreen != '0') {
+        Response response = await dio.get('/menus/$idScreen/content');
+        Map<String, dynamic> jsonResult = _json(response.data);
+        return MenuModel.fromJson(jsonResult);
+      }
+
+      // Accueil : les menus (Immobilier, Véhicules) viennent de la V2, qui ne
+      // renvoie pas les annonces SPONSOR / PARTENAIRE. Elles sont lues en
+      // parallèle dans /menus/0/content (on n'en garde que le bloc "annonces").
+      final responses = await Future.wait([
+        dio.get('/menus/V2/0/content/withAnnonce'),
+        dio
+            .get('/menus/0/content')
+            .then<Response?>((r) => r)
+            .catchError((_) => null),
+      ]);
+
+      Map<String, dynamic> jsonResult = Map<String, dynamic>.from(
+        _json(responses[0]!.data),
+      );
+      if (jsonResult["annonces"] == null && responses[1] != null) {
+        try {
+          final Map<String, dynamic> legacy = _json(responses[1]!.data);
+          if (legacy["annonces"] != null) {
+            jsonResult["annonces"] = legacy["annonces"];
+          }
+        } catch (_) {
+          // Sans sponsor/partenaire : l'accueil affiche le bandeau par défaut.
+        }
+      }
       return MenuModel.fromJson(jsonResult);
     });
   }
@@ -882,12 +911,12 @@ class RemoteDataSource {
       // Chargement des annonces avec pagination
       if (page > 1 || query != "") {
         if (query != "") {
-          url = '/annonces?page=$page&query=$query';
+          url = '/annonces/V2?page=$page&query=$query';
         } else {
-          url = '/annonces?page=$page';
+          url = '/annonces/V2?page=$page';
         }
       } else {
-        url = '/annonces';
+        url = '/annonces/V2';
       }
 
       Response response = await dio.get(url);
